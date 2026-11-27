@@ -1,0 +1,1 @@
+- [English Idioms site completion](memory/english-site-completion.md) — full rewrite of all 7 pages: fixed duplicated cards, Persian typos, invalid classes; added 8 idioms per category with translations/examples/audio; contact form; all pages verified serving HTTP 200.

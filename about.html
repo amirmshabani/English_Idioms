@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About English Idioms - learn common English idioms with Persian translations and audio pronunciation.">
+  <title>English Idioms - About</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Flip Card CSS */
+    .flip { perspective: 1000px; }
+    .flip-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+    .flip:hover .flip-inner { transform: rotateY(180deg); }
+    .flip-front,
+    .flip-back { backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+<!-- Header -->
+<header class="bg-blue-600 text-white shadow-lg">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap">
+    <h1 class="text-2xl font-bold"><a href="./index.html" class="text-white no-underline">English Idioms 📖</a></h1>
+
+    <nav class="flex flex-wrap items-center gap-4 relative mt-2 md:mt-0">
+      <a href="./index.html" class="hover:text-yellow-300 no-underline">Home</a>
+
+      <!-- Dropdown Categories -->
+      <div class="relative">
+        <button id="categories-btn" class="hover:text-yellow-300 no-underline focus:outline-none">
+          Categories
+        </button>
+        <!-- منوی بازشو -->
+        <div id="categories-menu"
+          class="absolute left-0 mt-2 hidden bg-white text-gray-800 rounded-lg shadow-lg w-48 transition-opacity duration-200 z-10">
+          <a href="./Daily-Life.html" class="flex justify-between items-center px-4 py-2 hover:bg-blue-100">
+            Daily Life <span class="w-3.5 h-3.5 bg-blue-500 inline-block rounded-sm"></span>
+          </a>
+          <a href="./Business.html" class="flex justify-between items-center px-4 py-2 hover:bg-amber-100">
+            Business <span class="w-3.5 h-3.5 bg-amber-400 inline-block rounded-sm"></span>
+          </a>
+          <a href="./lovely.html" class="flex justify-between items-center px-4 py-2 hover:bg-rose-100">
+            Lovely <span class="w-3.5 h-3.5 bg-rose-500 inline-block rounded-sm"></span>
+          </a>
+          <a href="./Travel.html" class="flex justify-between items-center px-4 py-2 hover:bg-lime-100">
+            Travel <span class="w-3.5 h-3.5 bg-lime-500 inline-block rounded-sm"></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="./about.html" class="text-yellow-300 font-semibold no-underline">About</a>
+      <a href="./Contact.html" class="hover:text-yellow-300 no-underline">Contact</a>
+      <a href="#" class="hover:text-yellow-300 no-underline">Login</a>
+    </nav>
+  </div>
+</header>
+
+<!-- About Section -->
+<section class="max-w-4xl mx-auto text-center bg-white shadow-md rounded-xl p-8 mt-10 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">Welcome to English Idioms</h2>
+  <p class="text-gray-600 leading-relaxed mb-6">
+    این سایت برای کمک به زبان‌آموزها ساخته شده تا اصطلاحات و عبارات پرکاربرد انگلیسی را
+    راحت‌تر یاد بگیرید. اینجا می‌توانید اصطلاحات را با دسته‌بندی‌های مختلف، مثال‌ها و حتی
+    دکمه تلفظ پیدا کنید. هدف ما این است که یادگیری برای شما ساده، سریع و جذاب باشد.
+  </p>
+
+  <div class="max-w-2xl mx-auto text-left space-y-4 mt-8">
+    <h3 class="text-lg font-bold text-gray-800 text-center">چه چیزی در این سایت پیدا می‌کنید؟</h3>
+    <ul class="text-gray-600 leading-relaxed list-disc pl-5 space-y-2">
+      <li>اصطلاحات انگلیسی با ترجمه و معنی فارسی</li>
+      <li>جمله‌های مثال برای درک بهتر استفاده در جملات</li>
+      <li>دسته‌بندی‌ها: زندگی روزمره، کار، عشق و دوستی، سفر</li>
+      <li>دکمه تلفظ برای شنیدن تلفظ هر اصطلاح</li>
+      <li>کارت‌های شابلونی (flip card) برای تمرین و حفظ اصطلاحات</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Team Section -->
+<main class="flex-grow">
+  <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-center gap-8 mt-4 mb-10">
+    <h2 class="w-full text-center text-xl font-bold text-gray-800 mb-8">تیم ما</h2>
+
+    <!-- Card 1 -->
+    <div class="bg-white shadow-lg rounded-2xl overflow-hidden w-72 hover:scale-105 transition-transform duration-300">
+      <img src="https://i.postimg.cc/4xCkX0T4/photo-2025-08-03-01-09-55.jpg"
+           alt="developer"
+           class="w-full h-64 object-cover">
+      <div class="p-4 text-center">
+        <h2 class="text-lg font-semibold text-gray-800">Amirmohamad Shabani</h2>
+        <h3 class="text-lg font-semibold text-gray-800">Developer</h3>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white shadow-lg rounded-2xl overflow-hidden w-72 hover:scale-105 transition-transform duration-300">
+      <img src="https://i.postimg.cc/jjV2fv0Z/photo-2025-07-23-01-11-59.jpg"
+           alt="teacher"
+           class="w-full h-64 object-cover">
+      <div class="p-4 text-center">
+        <h2 class="text-lg font-semibold text-gray-800">Mahshid Faizy</h2>
+        <h3 class="text-lg font-semibold text-gray-800">Teacher</h3>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-stone-500 text-gray-300 mt-auto">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-3">
+    <p class="text-sm">&copy; 2025 English Idioms. All rights reserved.</p>
+    <div class="flex flex-wrap justify-center space-x-4">
+      <a href="#" class="text-gray-100 hover:text-yellow-300 no-underline">Facebook</a>
+      <a href="#" class="text-gray-100 hover:text-yellow-300 no-underline">Instagram</a>
+      <a href="https://t.me/EnglishIdiomsAdmin" class="text-gray-100 hover:text-yellow-300 no-underline">Telegram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById("categories-btn");
+  const menu = document.getElementById("categories-menu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) {
+      menu.classList.add("hidden");
+    }
+  });
+</script>
+
+</body>
+</html>

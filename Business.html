@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Business English idioms with Persian translations, examples and audio pronunciation.">
+  <title>English Idioms - Business</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Flip Card CSS */
+    .flip { perspective: 1000px; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flip:hover .flip-inner,
+    .flip.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front,
+    .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
+    .flip-front { flex-direction: column; }
+    .flip-back { transform: rotateY(180deg); flex-direction: column; padding: 0.75rem; }
+    .rtl { direction: rtl; text-align: right; }
+  </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+<!-- Header -->
+<header class="bg-blue-600 text-white shadow-lg">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap">
+    <h1 class="text-2xl font-bold"><a href="./index.html" class="text-white no-underline">English Idioms 📖</a></h1>
+
+    <nav class="flex flex-wrap items-center gap-4 relative mt-2 md:mt-0">
+      <a href="./index.html" class="hover:text-yellow-300 no-underline">Home</a>
+
+      <!-- Dropdown Categories -->
+      <div class="relative">
+        <button id="categories-btn" class="hover:text-yellow-300 no-underline focus:outline-none">
+          Categories
+        </button>
+        <!-- منوی بازشو -->
+        <div id="categories-menu"
+          class="absolute left-0 mt-2 hidden bg-white text-gray-800 rounded-lg shadow-lg w-48 transition-opacity duration-200 z-10">
+          <a href="./Daily-Life.html" class="flex justify-between items-center px-4 py-2 hover:bg-blue-100">
+            Daily Life <span class="w-3.5 h-3.5 bg-blue-500 inline-block rounded-sm"></span>
+          </a>
+          <a href="./Business.html" class="flex justify-between items-center px-4 py-2 bg-amber-100 text-amber-800 font-semibold">
+            Business <span class="w-3.5 h-3.5 bg-amber-400 inline-block rounded-sm"></span>
+          </a>
+          <a href="./lovely.html" class="flex justify-between items-center px-4 py-2 hover:bg-rose-100">
+            Lovely <span class="w-3.5 h-3.5 bg-rose-500 inline-block rounded-sm"></span>
+          </a>
+          <a href="./Travel.html" class="flex justify-between items-center px-4 py-2 hover:bg-lime-100">
+            Travel <span class="w-3.5 h-3.5 bg-lime-500 inline-block rounded-sm"></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="./about.html" class="hover:text-yellow-300 no-underline">About</a>
+      <a href="./Contact.html" class="hover:text-yellow-300 no-underline">Contact</a>
+      <a href="#" class="hover:text-yellow-300 no-underline">Login</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Page title -->
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <h1 class="text-3xl font-bold text-gray-800 text-center">💼 Business Idioms</h1>
+  <p class="text-gray-600 text-center mt-2 max-w-2xl mx-auto">
+    Idioms used at work, in meetings, emails and the office. Flip each card to see the Persian translation, meaning and an example.
+  </p>
+</div>
+
+<!-- Main Content -->
+<main class="flex-grow">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-6 w-full max-w-6xl mx-auto">
+
+    <!-- Card 1 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Corner the market"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">تسلط بر بازار</p>
+            <p class="text-xs mb-1 opacity-90">کنترل بیشتر بخش یک بازار</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "They cornered the market in organic coffee."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Corner the market')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Cutting-edge"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">پیشرو / جدیدترین</p>
+            <p class="text-xs mb-1 opacity-90">بسیار مدرن و پیشرفته</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "This phone has a cutting-edge camera."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Cutting-edge')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Think outside the box"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">فکر کردن خارج از چارچوب</p>
+            <p class="text-xs mb-1 opacity-90">فکر خلاق و غیرمعمولی</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "We must think outside the box to grow."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Think outside the box')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Back to the drawing board"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">بازگشت به نقطه شروع</p>
+            <p class="text-xs mb-1 opacity-90">شروع مجدد بعد از شکست طرح</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "The plan failed — back to the drawing board."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Back to the drawing board')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Learn the ropes"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">یادگیری اصول کار</p>
+            <p class="text-xs mb-1 opacity-90">آموختن مبانی یک شغل جدید</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "Give her two weeks to learn the ropes."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Learn the ropes')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "By the book"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">طبق قوانین</p>
+            <p class="text-xs mb-1 opacity-90">پیروی دقیق از قوانین و مقررات</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "Our accountant does everything by the book."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('By the book')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Ballpark figure"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">تخمین تقریبی</p>
+            <p class="text-xs mb-1 opacity-90">تخمین خالص از هزینه یا زمان</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "Can you give me a ballpark figure?"</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Ballpark figure')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="w-full max-w-xs">
+      <div class="flip h-48" role="button" tabindex="0" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full bg-white shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-gray-800">
+            "Lay someone off"
+          </div>
+          <div class="flip-back absolute w-full h-full bg-amber-500 text-white shadow-lg rounded-xl flex flex-col items-center justify-center p-3 rtl">
+            <p class="font-semibold text-lg mb-1">پایان استخدام کسی</p>
+            <p class="text-xs mb-1 opacity-90">اتمام همکاری به دلیل کاهش نیاز به کار</p>
+            <p class="text-[11px] leading-tight mt-1 italic opacity-95">مثال: "The factory laid off 50 workers."</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-2">
+        <button onclick="speak('Lay someone off')" class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-semibold hover:bg-yellow-500 transition-colors">🔊 تلفظ</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-stone-500 text-gray-300 mt-auto">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-3">
+    <p class="text-sm">&copy; 2025 English Idioms. All rights reserved.</p>
+    <div class="flex flex-wrap justify-center space-x-4">
+      <a href="#" class="text-gray-100 hover:text-yellow-300 no-underline">Facebook</a>
+      <a href="#" class="text-gray-100 hover:text-yellow-300 no-underline">Instagram</a>
+      <a href="https://t.me/EnglishIdiomsAdmin" class="text-gray-100 hover:text-yellow-300 no-underline">Telegram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- JS for Pronunciation -->
+<script>
+  function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    speechSynthesis.speak(utterance);
+  }
+
+  const btn = document.getElementById("categories-btn");
+  const menu = document.getElementById("categories-menu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) {
+      menu.classList.add("hidden");
+    }
+  });
+</script>
+
+</body>
+</html>
