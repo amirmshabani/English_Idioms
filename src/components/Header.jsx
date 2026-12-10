@@ -1,42 +1,115 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { categories } from '../data/idioms';
+import HeaderSearch from './HeaderSearch';
 
-export function Header() {
-  const [open, setOpen] = useState(false);
+const navLinkClass = ({ isActive }) =>
+  `no-underline transition-colors ${
+    isActive ? 'text-yellow-300 font-semibold' : 'hover:text-yellow-300'
+  }`;
+
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  // Reset both menus whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+    setCategoriesOpen(false);
+  }, [pathname]);
+
+  // Close the dropdown on an outside click or the Escape key.
+  useEffect(() => {
+    if (!categoriesOpen) return undefined;
+    const close = () => setCategoriesOpen(false);
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') close();
+    };
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('click', close);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [categoriesOpen]);
 
   return (
     <header className="bg-blue-600 text-white shadow-lg fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap">
-        <a href="./index.html" className="text-white no-underline font-medium hover:text-yellow-300 transition-colors">
-          English Idioms 📖
-        </a>
+      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-x-4 gap-y-3">
+        <h1 className="text-2xl font-bold">
+          <Link to="/" className="text-white no-underline">
+            English Idioms 📖
+          </Link>
+        </h1>
 
-        {/* Hamburger menu on mobile */}
-        <button onClick={() => setOpen(!open)} className="hamburger ml-3 focus:outline-none relative group">
-          <span className="w-6 h-6 bg-gray-700 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:rotate-90">
-            {!open ? '🏠' : '☰'}
-          </span>
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="md:hidden focus:outline-none text-2xl leading-none"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? '✕' : '☰'}
         </button>
 
-        {/* Categories dropdown */}
-        <nav className="flex flex-wrap items-center gap-4 mt-2 md:mt-0 hidden md:block relative">
-          <button id="categories-btn" className="hover:text-yellow-300 no-underline focus:outline-none">
-            Categories
-          </button>
-          <div id="categories-menu" className="absolute left-0 mt-2 w-48 rounded-lg border border-gray-200 shadow-lg opacity-0 transition-opacity duration-200 z-10 hidden">
-            <a href="./Daily-Life.html" className="flex justify-between items-center px-4 py-2 hover:bg-blue-100 text-blue-800 font-semibold">
-              Daily Life <span className="w-3.5 h-3.5 bg-blue-500 inline-block rounded-sm"></span>
-            </a>
-            <a href="./Business.html" className="flex justify-between items-center px-4 py-2 hover:bg-amber-100 text-amber-800 font-semibold">
-              Business <span className="w-3.5 h-3.5 bg-amber-400 inline-block rounded-sm"></span>
-            </a>
-            <a href="./lovely.html" className="flex justify-between items-center px-4 py-2 hover:bg-rose-100 text-rose-800 font-semibold">
-              Lovely <span className="w-3.5 h-3.5 bg-rose-500 inline-block rounded-sm"></span>
-            </a>
-            <a href="./Travel.html" className="flex justify-between items-center px-4 py-2 hover:bg-lime-100 text-lime-800 font-semibold">
-              Travel <span className="w-3.5 h-3.5 bg-lime-500 inline-block rounded-sm"></span>
-            </a>
+        <nav
+          className={`${
+            menuOpen ? 'flex' : 'hidden'
+          } md:flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mt-4 md:mt-0 w-full md:w-auto md:ml-auto order-2 md:order-none relative text-center md:text-left`}
+        >
+          <NavLink to="/" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+            Home
+          </NavLink>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                setCategoriesOpen((open) => !open);
+              }}
+              className="hover:text-yellow-300 no-underline focus:outline-none"
+              aria-expanded={categoriesOpen}
+              aria-haspopup="true"
+            >
+              Categories <span className="text-xs">▾</span>
+            </button>
+
+            <div
+              className={`${
+                categoriesOpen ? 'block' : 'hidden'
+              } absolute left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 mt-2 w-48 rounded-lg shadow-lg z-10 overflow-hidden`}
+            >
+              {categories.map((category) => (
+                <Link
+                  key={category.id}
+                  to={category.path}
+                  onClick={() => {
+                    setCategoriesOpen(false);
+                    setMenuOpen(false);
+                  }}
+                  className={`flex justify-between items-center px-4 py-2 font-semibold bg-white text-gray-800 ${category.card.hover}`}
+                >
+                  {category.title}
+                  <span
+                    className={`w-3.5 h-3.5 inline-block rounded-sm ${category.card.dot}`}
+                  ></span>
+                </Link>
+              ))}
+            </div>
           </div>
+
+          <NavLink to="/about" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+            About
+          </NavLink>
+          <NavLink to="/contact" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+            Contact
+          </NavLink>
         </nav>
+
+        <HeaderSearch className="order-1 w-full md:order-none lg:w-64" />
       </div>
     </header>
   );
