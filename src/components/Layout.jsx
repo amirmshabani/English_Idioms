@@ -25,7 +25,7 @@ export default function Layout() {
   }, [pathname]);
 
   return (
-    <div className="bg-gray-100 flex flex-col min-h-screen">
+    <div className="bg-base text-ink flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow pt-32 md:pt-32 lg:pt-20">
         <Outlet />

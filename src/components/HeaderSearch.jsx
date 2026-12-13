@@ -65,7 +65,7 @@ export default function HeaderSearch({ className = '' }) {
           Search idioms
         </label>
         <svg
-          className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-cyan-200"
+          className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-dim peer-focus:text-accent transition-colors"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -90,7 +90,7 @@ export default function HeaderSearch({ className = '' }) {
           aria-expanded={showPanel}
           aria-controls="header-search-results"
           aria-autocomplete="list"
-          className="w-full rounded-full border border-white/30 bg-white/10 py-2 pl-10 pr-4 text-left text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_0_14px_rgba(59,130,246,0.4)] backdrop-blur-md placeholder-white/60 outline-none transition focus:border-cyan-300/80 focus:bg-white/15 focus:shadow-[0_0_22px_rgba(34,211,238,0.55)] focus:ring-1 focus:ring-cyan-300/70"
+          className="peer w-full rounded-full border border-line-strong bg-surface-2 py-2 pl-10 pr-4 text-left text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] placeholder:text-ink-dim outline-none transition duration-200 hover:border-accent/40 focus:border-accent/70 focus:bg-surface-3 focus:shadow-[0_0_22px_-8px_rgb(var(--c-accent)/0.55)] focus:ring-1 focus:ring-accent/40"
         />
       </form>
 
@@ -98,7 +98,7 @@ export default function HeaderSearch({ className = '' }) {
         <div
           id="header-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-cyan-300/30 bg-blue-950/75 p-1.5 shadow-[0_0_28px_rgba(34,211,238,0.3)] backdrop-blur-xl"
+          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-line-strong bg-surface-2/95 p-1.5 shadow-card-hover backdrop-blur-xl"
         >
           {results.length > 0 ? (
             results.map((item) => (
@@ -108,18 +108,18 @@ export default function HeaderSearch({ className = '' }) {
                 state={{ selectedIdiom: item.en }}
                 role="option"
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-2 no-underline transition-colors hover:bg-cyan-300/15 focus:bg-cyan-300/15 focus:outline-none"
+                className="block rounded-xl px-3 py-2 no-underline transition-colors hover:bg-accent/10 focus:bg-accent/10 focus:outline-none"
               >
-                <span className="line-clamp-2 text-sm font-semibold text-white">
+                <span className="line-clamp-2 text-sm font-semibold text-ink">
                   <Highlight text={item.en} query={trimmed} />
                 </span>
-                <span className="mt-0.5 block truncate text-[11px] text-cyan-100/70">
+                <span className="mt-0.5 block truncate text-[11px] text-ink-dim">
                   {item.categoryEmoji} {item.categoryTitle} · {item.fa}
                 </span>
               </Link>
             ))
           ) : (
-            <p className="px-3 py-3 text-center text-sm text-cyan-100/80">
+            <p className="px-3 py-3 text-center text-sm text-ink-muted">
               No matches for “{trimmed}”.
             </p>
           )}

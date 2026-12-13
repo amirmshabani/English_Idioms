@@ -6,7 +6,7 @@ import IdiomCard from './IdiomCard';
  */
 export default function IdiomGrid({ items, accent, selectedIdiom }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 p-4 sm:p-6 w-full max-w-6xl mx-auto">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 p-3 sm:p-6 w-full max-w-6xl mx-auto">
       {items.map((item) => (
         <IdiomCard
           key={item.en}

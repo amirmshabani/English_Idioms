@@ -4,11 +4,14 @@ import { popularIdioms } from '../data/idioms';
 
 export default function PopularIdioms() {
   return (
-    <section className="py-10 px-4 bg-gray-50">
+    <section className="py-10 px-4 bg-base-soft border-y border-line">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-end mb-8">
-          <h3 className="text-xl font-bold text-gray-800">Popular Idioms</h3>
-          <Link to="/daily-life" className="text-sm text-blue-600 hover:underline">
+          <h3 className="text-xl font-bold text-ink tracking-tight">Popular Idioms</h3>
+          <Link
+            to="/daily-life"
+            className="text-sm text-accent hover:text-accent-strong transition-colors"
+          >
             See all →
           </Link>
         </div>

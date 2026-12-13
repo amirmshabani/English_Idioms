@@ -24,11 +24,11 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-lg">
-      <h3 className="text-xl font-bold text-gray-800 mb-4">Contact Us</h3>
+    <div className="surface-card surface-lift p-6 sm:p-8">
+      <h3 className="text-xl font-bold text-ink mb-5 tracking-tight">Contact Us</h3>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="name" className="block text-sm font-medium text-ink-muted mb-1.5">
             Your name
           </label>
           <input
@@ -38,12 +38,12 @@ export default function ContactForm() {
             required
             value={form.name}
             onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="field"
             placeholder="Enter your name"
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-ink-muted mb-1.5">
             Email address
           </label>
           <input
@@ -53,12 +53,12 @@ export default function ContactForm() {
             required
             value={form.email}
             onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="field"
             placeholder="you@example.com"
           />
         </div>
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="message" className="block text-sm font-medium text-ink-muted mb-1.5">
             Message
           </label>
           <textarea
@@ -68,14 +68,11 @@ export default function ContactForm() {
             required
             value={form.message}
             onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="field resize-y"
             placeholder="Write your message..."
           ></textarea>
         </div>
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white font-medium py-2 rounded-lg hover:bg-blue-700 transition-colors"
-        >
+        <button type="submit" className="btn-accent w-full py-2.5">
           Send Message
         </button>
       </form>
@@ -83,7 +80,7 @@ export default function ContactForm() {
       {sent && (
         <div
           role="status"
-          className="mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-center font-medium"
+          className="mt-4 p-3 bg-success/10 border border-success/30 text-success rounded-lg text-center font-medium"
         >
           Your mail app has been opened with the message ready to send.
         </div>

@@ -11,11 +11,11 @@ export const categories = [
     accent: "blue",
     description: "Common idioms for everyday conversations.",
     card: {
-      border: "border-blue-100",
-      badge: "bg-blue-100 text-blue-600 group-hover:bg-blue-200",
-      title: "text-blue-700",
-      hover: "hover:bg-blue-100",
-      dot: "bg-blue-500",
+      border: "border-blue-400/25",
+      badge: "bg-blue-500/15 text-blue-300 group-hover:bg-blue-500/25",
+      title: "text-blue-300",
+      hover: "hover:bg-blue-500/10",
+      dot: "bg-blue-400",
     },
     items: [
       {
@@ -298,10 +298,10 @@ export const categories = [
     accent: "amber",
     description: "Idioms used at work, in meetings, emails and the office.",
     card: {
-      border: "border-amber-100",
-      badge: "bg-amber-100 text-amber-700 group-hover:bg-amber-200",
-      title: "text-amber-700",
-      hover: "hover:bg-amber-100",
+      border: "border-amber-400/25",
+      badge: "bg-amber-500/15 text-amber-300 group-hover:bg-amber-500/25",
+      title: "text-amber-300",
+      hover: "hover:bg-amber-500/10",
       dot: "bg-amber-400",
     },
     items: [
@@ -585,11 +585,11 @@ export const categories = [
     accent: "rose",
     description: "Idioms about love, friendship and relationships.",
     card: {
-      border: "border-rose-100",
-      badge: "bg-rose-100 text-rose-700 group-hover:bg-rose-200",
-      title: "text-rose-700",
-      hover: "hover:bg-rose-100",
-      dot: "bg-rose-500",
+      border: "border-rose-400/25",
+      badge: "bg-rose-500/15 text-rose-300 group-hover:bg-rose-500/25",
+      title: "text-rose-300",
+      hover: "hover:bg-rose-500/10",
+      dot: "bg-rose-400",
     },
     items: [
       {
@@ -872,11 +872,11 @@ export const categories = [
     accent: "lime",
     description: "Idioms for trips, vacations and getting around.",
     card: {
-      border: "border-lime-100",
-      badge: "bg-lime-100 text-lime-700 group-hover:bg-lime-200",
-      title: "text-lime-700",
-      hover: "hover:bg-lime-100",
-      dot: "bg-lime-500",
+      border: "border-lime-400/25",
+      badge: "bg-lime-500/15 text-lime-300 group-hover:bg-lime-500/25",
+      title: "text-lime-300",
+      hover: "hover:bg-lime-500/10",
+      dot: "bg-lime-400",
     },
     items: [
       {
@@ -1161,11 +1161,11 @@ export const categories = [
     description:
       "Essential phrasal verbs for daily conversations, work and travel.",
     card: {
-      border: "border-indigo-100",
-      badge: "bg-indigo-100 text-indigo-700 group-hover:bg-indigo-200",
-      title: "text-indigo-700",
-      hover: "hover:bg-indigo-100",
-      dot: "bg-indigo-500",
+      border: "border-indigo-400/25",
+      badge: "bg-indigo-500/15 text-indigo-300 group-hover:bg-indigo-500/25",
+      title: "text-indigo-300",
+      hover: "hover:bg-indigo-500/10",
+      dot: "bg-indigo-400",
     },
     items: [
       {

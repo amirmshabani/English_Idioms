@@ -4,8 +4,10 @@ import { categories } from '../data/idioms';
 import HeaderSearch from './HeaderSearch';
 
 const navLinkClass = ({ isActive }) =>
-  `no-underline transition-colors ${
-    isActive ? 'text-yellow-300 font-semibold' : 'hover:text-yellow-300'
+  `no-underline transition-colors duration-200 ${
+    isActive
+      ? 'text-accent font-semibold'
+      : 'text-ink-muted hover:text-accent focus-visible:text-accent'
   }`;
 
 export default function Header() {
@@ -35,10 +37,13 @@ export default function Header() {
   }, [categoriesOpen]);
 
   return (
-    <header className="bg-blue-600 text-white shadow-lg fixed top-0 left-0 right-0 z-50">
+    <header className="bg-base-soft/85 backdrop-blur-xl border-b border-line shadow-card fixed top-0 left-0 right-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-x-4 gap-y-3">
-        <h1 className="text-2xl font-bold">
-          <Link to="/" className="text-white no-underline">
+        <h1 className="text-2xl font-bold tracking-tight">
+          <Link
+            to="/"
+            className="text-ink no-underline transition-colors hover:text-accent"
+          >
             English Idioms 📖
           </Link>
         </h1>
@@ -47,7 +52,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          className="md:hidden focus:outline-none text-2xl leading-none"
+          className="md:hidden focus:outline-none text-2xl leading-none text-ink-muted hover:text-accent transition-colors"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
         >
@@ -70,7 +75,7 @@ export default function Header() {
                 event.stopPropagation();
                 setCategoriesOpen((open) => !open);
               }}
-              className="hover:text-yellow-300 no-underline focus:outline-none"
+              className="text-ink-muted hover:text-accent transition-colors no-underline focus:outline-none"
               aria-expanded={categoriesOpen}
               aria-haspopup="true"
             >
@@ -80,7 +85,7 @@ export default function Header() {
             <div
               className={`${
                 categoriesOpen ? 'block' : 'hidden'
-              } absolute left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 mt-2 w-48 rounded-lg shadow-lg z-10 overflow-hidden`}
+              } absolute left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 mt-2 w-48 rounded-xl bg-surface border border-line shadow-card-hover z-10 overflow-hidden`}
             >
               {categories.map((category) => (
                 <Link
@@ -90,7 +95,7 @@ export default function Header() {
                     setCategoriesOpen(false);
                     setMenuOpen(false);
                   }}
-                  className={`flex justify-between items-center px-4 py-2 font-semibold bg-white text-gray-800 ${category.card.hover}`}
+                  className={`flex justify-between items-center px-4 py-2 font-semibold bg-surface text-ink transition-colors ${category.card.hover}`}
                 >
                   {category.title}
                   <span

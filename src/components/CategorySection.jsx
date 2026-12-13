@@ -12,11 +12,11 @@ export default function CategorySection({ category }) {
 
   return (
     <>
-      <div className="max-w-6xl mx-auto px-4 pt-6 pb-2">
-        <h1 className="text-3xl font-bold text-gray-800 text-center">
+      <div className="max-w-6xl mx-auto px-4 pt-8 pb-2">
+        <h1 className="text-3xl font-bold text-ink text-center tracking-tight">
           {category.emoji} {category.title} Idioms
         </h1>
-        <p className="text-gray-600 text-center mt-2 max-w-2xl mx-auto">
+        <p className="text-ink-muted text-center mt-2 max-w-2xl mx-auto leading-relaxed">
           {category.description} Flip each card to see the Persian translation, meaning and an
           example.
         </p>

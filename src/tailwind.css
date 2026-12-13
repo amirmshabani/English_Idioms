@@ -2,6 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   Dark theme design tokens
+   Single source of truth for every colour in the app. The Tailwind theme
+   in tailwind.config.js maps these variables onto utility classes
+   (bg-surface, text-ink, border-line, bg-accent, …) so components never
+   hard-code a colour value.
+   ===================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds — deep charcoal through slightly lighter surfaces */
+  --c-base: 10 12 17; /* page background */
+  --c-base-soft: 15 18 25; /* alternating band */
+  --c-surface: 21 25 34; /* cards, panels */
+  --c-surface-2: 29 34 46; /* raised / hovered surface */
+  --c-surface-3: 38 44 59; /* inputs, chips, inset blocks */
+
+  /* Borders — subtle by default, strong on focus/hover */
+  --c-line: 42 48 64;
+  --c-line-strong: 62 71 91;
+
+  /* Text — three levels of hierarchy */
+  --c-ink: 234 238 246; /* primary */
+  --c-ink-muted: 166 176 194; /* secondary */
+  --c-ink-dim: 120 130 149; /* captions, meta */
+
+  /* Accents — a single gold accent plus a cool info tint */
+  --c-accent: 233 181 80;
+  --c-accent-strong: 245 202 120;
+  --c-accent-ink: 26 20 8; /* text sitting on the accent */
+  --c-info: 96 165 250;
+  --c-success: 52 211 153;
+}
+
+/* ---------- Base layer: page chrome, scrollbars, focus ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-accent) / 0.28);
+    color: rgb(var(--c-ink));
+  }
+
+  /* Dark scrollbar so the page edges never flash white */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--c-base));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-line-strong));
+    border-radius: 999px;
+    border: 2px solid rgb(var(--c-base));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-accent) / 0.55);
+  }
+
+  /* Keyboard users always get a visible gold ring */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent) / 0.85);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  /* Elevated card surface used by every panel on the site */
+  .surface-card {
+    @apply bg-surface border border-line rounded-2xl;
+  }
+
+  /* Soft top highlight that makes dark surfaces read as premium */
+  .surface-lift {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.05),
+      0 18px 40px -22px rgb(0 0 0 / 0.85);
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
+      transition-all duration-200 select-none
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70
+      focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-accent-ink hover:bg-accent-strong hover:-translate-y-0.5
+      hover:shadow-[0_10px_28px_-10px_rgb(var(--c-accent)/0.6)] active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-muted border border-line
+      hover:border-line-strong hover:text-ink hover:bg-surface-2;
+  }
+
+  /* Form fields */
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm
+      text-ink placeholder:text-ink-dim transition-all duration-200
+      focus:border-accent/70 focus:bg-surface-3 focus:outline-none
+      focus:ring-2 focus:ring-accent/30;
+  }
+
+  /* Section heading with a gold leading rule */
+  .heading-gold {
+    @apply text-ink;
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--c-ink)) 0%,
+      rgb(var(--c-ink)) 45%,
+      rgb(var(--c-accent)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
 /* ---- Flip Card CSS (moved from the old static pages) ---- */
 /* Hover or the `.flipped` class rotates the inner wrapper to show the back face. */
 /* Card flip container. Explicit height so the absolutely positioned faces have a box to fill. */
@@ -21,7 +148,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
 }
 
@@ -52,6 +179,9 @@
   transform: rotateY(180deg);
   flex-direction: column;
   padding: 0.75rem;
+  /* Slim scrollbar inside the flipped face */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-accent) / 0.5) transparent;
 }
 
 .rtl {
@@ -66,14 +196,15 @@ input[type='search']::-webkit-search-decoration {
   appearance: none;
 }
 
-/* Search hit highlighting */
+/* Search hit highlighting — amber tint that stays readable on dark */
 mark,
 .search-mark {
-  background-color: #fde68a;
-  color: #78350f;
+  background-color: rgb(var(--c-accent) / 0.22);
+  color: rgb(var(--c-accent-strong));
   border-radius: 0.25rem;
   padding: 0 0.15rem;
   font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgb(var(--c-accent) / 0.35);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
