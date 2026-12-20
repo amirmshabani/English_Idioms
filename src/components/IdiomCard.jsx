@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import Highlight from "../utils/highlight";
 
+// Added: localStorage key used to persist saved idioms.
+const SAVED_KEY = "english-idioms:saved-idioms";
+
 // Tailwind can only see complete class names, so the accent colours are
 // mapped explicitly instead of being built as `bg-${color}`.
 // Each back face is a deep gradient so white text stays high-contrast.
@@ -30,6 +33,16 @@ export default function IdiomCard({
   const [flipped, setFlipped] = useState(false); // tap/keyboard flip state; hover flips via CSS
   const [highlighted, setHighlighted] = useState(false); // temporary ring after a search jump
   const cardRef = useRef(null);
+  // Added: whether this card is saved, loaded from localStorage on mount.
+  const [saved, setSaved] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      const list = JSON.parse(window.localStorage.getItem(SAVED_KEY) || "[]");
+      return Array.isArray(list) && list.includes(en);
+    } catch {
+      return false;
+    }
+  });
   const bg = accents[accent] || accents.blue;
   const sentences = Array.isArray(examples)
     ? examples
@@ -51,6 +64,31 @@ export default function IdiomCard({
       event.preventDefault();
       toggle();
     }
+  };
+
+  // Added: toggle saved state and persist the updated saved list in localStorage.
+  const toggleSaved = (event) => {
+    event.stopPropagation();
+    setSaved((prev) => {
+      let list = [];
+      try {
+        const parsed = JSON.parse(window.localStorage.getItem(SAVED_KEY) || "[]");
+        if (Array.isArray(parsed)) list = parsed;
+      } catch {
+        list = [];
+      }
+      const next = prev
+        ? list.filter((item) => item !== en)
+        : list.includes(en)
+          ? list
+          : [...list, en];
+      try {
+        window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage failures; the toggle still works for this visit.
+      }
+      return !prev;
+    });
   };
 
   const speak = (event) => {
@@ -115,13 +153,36 @@ export default function IdiomCard({
           </div>
         </div>
       </div>
-      <div className="flex justify-center mt-2">
+      {/* Added: flex row with gap so the save button sits right next to the pronunciation button. */}
+      <div className="flex justify-center items-center gap-2 mt-2">
         <button
           type="button"
           onClick={speak}
           className="btn-accent px-3 py-1.5 rounded-lg text-xs"
         >
           🔊 تلفظ
+        </button>
+        {/* Added: white bookmark save button beside the pronunciation button. */}
+        <button
+          type="button"
+          onClick={toggleSaved}
+          aria-label={saved ? "Remove from saved idioms" : "Save idiom"}
+          aria-pressed={saved}
+          title={saved ? "Remove from saved" : "Save"}
+          className="btn-accent px-3 py-1.5 rounded-lg text-xs !text-white"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="w-4 h-4"
+            fill={saved ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+          </svg>
         </button>
       </div>
       {matchNote && (
