@@ -29,6 +29,17 @@ export const categories = [
         ],
       },
       {
+        en: "Sleep on it",
+        fa: "تا فردا درباره‌اش فکر کردن",
+        meaning:
+          "تصمیم را فوری نگرفتن و تا روز بعد صبر کردن تا با ذهن آرام‌تر تصمیم بگیری.",
+        examples: [
+          "Don't decide now. Sleep on it and tell me tomorrow.",
+          "I need to sleep on it before I buy the car.",
+          "She slept on it and changed her mind in the morning.",
+        ],
+      },
+      {
         en: "Hit the sack",
         fa: "رفتن به تختخواب",
         meaning: "رفتن برای خوابیدن",
@@ -1397,21 +1408,29 @@ export const allIdioms = categories.flatMap((category) =>
     categoryTitle: category.title,
     categoryPath: category.path,
     emoji: category.emoji,
-  }))
+  })),
 );
 
-const searchableFields = (item) => [item.en, item.fa, item.meaning, item.example];
+const searchableFields = (item) => [
+  item.en,
+  item.fa,
+  item.meaning,
+  item.example,
+];
 
 // Case-insensitive match across the idiom, translation, meaning and example.
 export const searchIdioms = (query) => {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   return allIdioms.filter((item) =>
-    searchableFields(item).some((field) => field.toLowerCase().includes(q))
+    searchableFields(item).some((field) => field.toLowerCase().includes(q)),
   );
 };
 
 export const matchesIdiom = (item, query) => {
   const q = query.trim().toLowerCase();
-  return !q || searchableFields(item).some((field) => field.toLowerCase().includes(q));
+  return (
+    !q ||
+    searchableFields(item).some((field) => field.toLowerCase().includes(q))
+  );
 };
