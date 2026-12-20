@@ -5,6 +5,8 @@ import {
   AboutPage,
   CategoryPage,
   ContactPage,
+  LoginPage,
+  SignupPage,
   NotFoundPage,
 } from './pages';
 
@@ -15,6 +17,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="signup" element={<SignupPage />} />
         {/* /daily-life, /business, /lovely, /travel — validated inside the page. */}
         <Route path=":categoryId" element={<CategoryPage />} />
         <Route path="*" element={<NotFoundPage />} />

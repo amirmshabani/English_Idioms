@@ -21,6 +21,7 @@ export default {
         'accent-ink': 'rgb(var(--c-accent-ink) / <alpha-value>)',
         info: 'rgb(var(--c-info) / <alpha-value>)',
         success: 'rgb(var(--c-success) / <alpha-value>)',
+        danger: 'rgb(var(--c-danger) / <alpha-value>)',
       },
       boxShadow: {
         card: '0 18px 40px -22px rgb(0 0 0 / 0.85)',

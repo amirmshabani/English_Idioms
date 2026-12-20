@@ -34,6 +34,7 @@
   --c-accent-ink: 26 20 8; /* text sitting on the accent */
   --c-info: 96 165 250;
   --c-success: 52 211 153;
+  --c-danger: 248 113 113; /* validation errors */
 }
 
 /* ---------- Base layer: page chrome, scrollbars, focus ---------- */
@@ -112,6 +113,11 @@
       text-ink placeholder:text-ink-dim transition-all duration-200
       focus:border-accent/70 focus:bg-surface-3 focus:outline-none
       focus:ring-2 focus:ring-accent/30;
+  }
+
+  /* Invalid variant of .field — declared after it so the error colour wins */
+  .field-invalid {
+    @apply border-danger/70 focus:border-danger focus:ring-danger/30;
   }
 
   /* Section heading with a gold leading rule */

@@ -112,6 +112,12 @@ export default function Header() {
           <NavLink to="/contact" className={navLinkClass} onClick={() => setMenuOpen(false)}>
             Contact
           </NavLink>
+          <NavLink to="/login" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+            Log in
+          </NavLink>
+          <NavLink to="/signup" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+            Sign up
+          </NavLink>
         </nav>
 
         <HeaderSearch className="order-1 w-full md:order-none lg:w-64" />
