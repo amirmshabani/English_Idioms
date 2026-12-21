@@ -1,11 +1,14 @@
-import { categories } from './idioms';
-import { tokenize, foldPersian } from '../utils/text';
+// categories = list of idiom groups, each with its own items
+import { categories } from "./idioms";
+// tokenize = split text into words, foldPersian = normalize Persian letters (e.g. ي → ی)
+import { tokenize, foldPersian } from "../utils/text";
 
-// Every entry of every category, tagged with where it came from. The home page
-// search runs over this flat list, a category page filters it by `categoryId`.
+// STEP 1: Build one big flat list of all idioms from all categories.
+// flatMap = loop over categories and merge all items into a single array.
 export const searchIndex = categories.flatMap((category) =>
   category.items.map((item) => ({
-    ...item,
+    ...item, // keep the original idiom data (en, fa, meaning, examples)
+    // Add info about the category so the UI knows where each idiom came from
     categoryId: category.id,
     categoryTitle: category.title,
     categoryPath: category.path,
@@ -14,55 +17,67 @@ export const searchIndex = categories.flatMap((category) =>
   })),
 );
 
-// Scores a match so the closest hit floats to the top: an exact phrase beats
-// a phrase inside an example sentence.
+// STEP 2: Give each idiom a score. Higher score = better match.
 function scoreItem(item, tokens, phrase) {
+  // Normalize all text so Persian search works even with different letter forms
   const en = foldPersian(item.en);
   const fa = foldPersian(item.fa);
   const meaning = foldPersian(item.meaning);
   const examples = item.examples.map((example) => foldPersian(example));
 
   let score = 0;
-  if (en === phrase) score += 120;
-  if (en.startsWith(phrase)) score += 60;
-  if (en.includes(phrase)) score += 40;
-  if (fa.includes(phrase)) score += 30;
-  if (meaning.includes(phrase)) score += 20;
 
+  // Score based on the WHOLE search phrase (bigger points = better match)
+  if (en === phrase) score += 120; // exact match
+  if (en.startsWith(phrase)) score += 60; // idiom starts with the phrase
+  if (en.includes(phrase)) score += 40; // phrase appears inside the idiom
+  if (fa.includes(phrase)) score += 30; // found in the Persian translation
+  if (meaning.includes(phrase)) score += 20; // found in the meaning
+
+  // Score based on each single WORD of the search
   for (const token of tokens) {
     if (en.includes(token)) score += 18;
     if (en.startsWith(token)) score += 8;
     if (fa.includes(token)) score += 14;
     if (meaning.includes(token)) score += 10;
+    // Words found in example sentences count the least
     if (examples.some((example) => example.includes(token))) score += 6;
   }
 
-  return score;
+  return score; // 0 means no match at all
 }
 
-/**
- * Searches phrases, Persian translations, meanings and example sentences.
- * Returns the matching entries, best match first, each one carrying the
- * example sentences that matched so the UI can point at them.
- */
+// STEP 3: The main search function used by the UI.
+// The optional categoryId limits the search to one category.
 export function searchIdioms(query, { categoryId } = {}) {
+  // Split the query into words
   const tokens = tokenize(query);
+  // Empty search = empty result
   if (!tokens.length) return [];
 
+  // The full phrase (trimmed and normalized) for exact/phrase matching
   const phrase = foldPersian(String(query).trim());
+
+  // If a category is given, search only inside it; otherwise search everything
   const pool = categoryId
     ? searchIndex.filter((item) => item.categoryId === categoryId)
     : searchIndex;
 
-  return pool
-    .map((item) => ({
-      item,
-      score: scoreItem(item, tokens, phrase),
-      matchedExamples: item.examples.filter((example) =>
-        tokens.some((token) => foldPersian(example).includes(token)),
-      ),
-    }))
-    .filter((hit) => hit.score > 0)
-    .sort((a, b) => b.score - a.score || a.item.en.localeCompare(b.item.en))
-    .map((hit) => ({ ...hit.item, matchedExamples: hit.matchedExamples }));
+  return (
+    pool
+      // Calculate the score, and collect the example sentences that matched
+      .map((item) => ({
+        item,
+        score: scoreItem(item, tokens, phrase),
+        matchedExamples: item.examples.filter((example) =>
+          tokens.some((token) => foldPersian(example).includes(token)),
+        ),
+      }))
+      // Remove idioms that didn't match at all
+      .filter((hit) => hit.score > 0)
+      // Best score first; if scores are equal, sort alphabetically by English
+      .sort((a, b) => b.score - a.score || a.item.en.localeCompare(b.item.en))
+      // Return the idiom data plus its matched examples (so the UI can highlight them)
+      .map((hit) => ({ ...hit.item, matchedExamples: hit.matchedExamples }))
+  );
 }
