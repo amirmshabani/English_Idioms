@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { categories } from '../data/idioms';
 import HeaderSearch from './HeaderSearch';
+// Auth state lets the header show a logout control when logged in.
+import { useAuth } from '../context/AuthContext';
 
 const navLinkClass = ({ isActive }) =>
   `no-underline transition-colors duration-200 ${
@@ -14,6 +16,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const { pathname } = useLocation();
+  // Session flag and logout action from Supabase auth context.
+  const { isLoggedIn, logout } = useAuth();
 
   // Reset both menus whenever the route changes.
   useEffect(() => {
@@ -112,12 +116,28 @@ export default function Header() {
           <NavLink to="/contact" className={navLinkClass} onClick={() => setMenuOpen(false)}>
             Contact
           </NavLink>
-          <NavLink to="/login" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-            Log in
-          </NavLink>
-          <NavLink to="/signup" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-            Sign up
-          </NavLink>
+          {/* Log out instead of auth links once a Supabase session exists. */}
+          {isLoggedIn ? (
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                setMenuOpen(false);
+              }}
+              className="text-ink-muted hover:text-accent transition-colors no-underline focus:outline-none"
+            >
+              Log out
+            </button>
+          ) : (
+            <>
+              <NavLink to="/login" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                Log in
+              </NavLink>
+              <NavLink to="/signup" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                Sign up
+              </NavLink>
+            </>
+          )}
         </nav>
 
         <HeaderSearch className="order-1 w-full md:order-none lg:w-64" />

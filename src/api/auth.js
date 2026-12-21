@@ -1,26 +1,27 @@
-// Placeholder auth API — the site has no backend yet.
-//
-// TODO: replace each body with a real request, e.g.
-//   const res = await fetch('/api/auth/signup', {
-//     method: 'POST',
-//     headers: { 'Content-Type': 'application/json' },
-//     body: JSON.stringify(payload),
-//   });
-//   if (!res.ok) throw new Error((await res.json()).message);
-//   return res.json();
-// Rejections are surfaced to the user as-is, so the API should throw with a
-// user-safe `message`.
+// Real Supabase auth API replacing the placeholder.
+import { supabase } from '../lib/supabase';
 
-const simulateLatency = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** TODO: real endpoint — POST /api/auth/signup */
-export async function signupUser(payload) {
-  await simulateLatency(700);
-  return { name: payload.name, email: payload.email };
+// Sign up with email/password and store the name in user metadata.
+export async function signupUser({ name, email, password }) {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { name } },
+  });
+  // Throw Supabase's real error message so the form shows it inline.
+  if (error) throw new Error(error.message);
+  return data;
 }
 
-/** TODO: real endpoint — POST /api/auth/login */
-export async function loginUser(payload) {
-  await simulateLatency(700);
-  return { email: payload.email };
+// Log in with email/password; Supabase persists the session ("remember me").
+export async function loginUser({ email, password }) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+// End the current Supabase session.
+export async function logoutUser() {
+  const { error } = await supabase.auth.signOut();
+  if (error) throw new Error(error.message);
 }
