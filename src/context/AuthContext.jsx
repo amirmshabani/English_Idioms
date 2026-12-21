@@ -1,4 +1,4 @@
-// Auth context exposing the Supabase session/user and logout.
+// Auth context exposing the Supabase session/user and logout; renders children immediately.
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { logoutUser } from '../api/auth';
@@ -9,7 +9,9 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
 
+  // Skip subscription when the client is unavailable; app still renders.
   useEffect(() => {
+    if (!supabase) return undefined;
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
     });
@@ -31,5 +33,5 @@ export function AuthProvider({ children }) {
 
 // Hook for reading auth state in any component.
 export function useAuth() {
-  return useContext(AuthContext);
+  return useContext(AuthContext) ?? {};
 }

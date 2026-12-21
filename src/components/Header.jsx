@@ -121,7 +121,8 @@ export default function Header() {
             <button
               type="button"
               onClick={() => {
-                logout();
+                // Ignore logout failures (e.g. Supabase not configured) so the header never errors.
+                logout().catch(() => {});
                 setMenuOpen(false);
               }}
               className="text-ink-muted hover:text-accent transition-colors no-underline focus:outline-none"
