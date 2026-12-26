@@ -22,7 +22,6 @@ export default function AboutPage() {
             <li>Real example sentences showing how each idiom is used.</li>
             <li>Organized by category: Daily Life, Business, Lovely, Travel.</li>
             <li>A pronunciation button plays the audio for each idiom.</li>
-            <li>Interactive flip cards that reveal the Persian side on hover or click.</li>
           </ul>
         </div>
 
