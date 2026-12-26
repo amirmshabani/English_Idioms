@@ -42,9 +42,6 @@ export default function AboutPage() {
             <li>
               <strong className="text-ink">Amirmohamad Shabani</strong> — Developer
             </li>
-            <li>
-              <strong className="text-ink">Mahshid Faizy</strong> — Teacher
-            </li>
           </ul>
         </div>
       </div>

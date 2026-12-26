@@ -40,6 +40,16 @@ export const categories = [
         ],
       },
       {
+        en: "Take turns",
+        fa: "نوبتی انجام دادن کاری",
+        meaning: "به‌نوبت کاری را انجام دادن",
+        examples: [
+          "Take it in turns to read the dialogue.",
+          "Amir, you can't use the computer all the time; you'll have to take it in turns.",
+          "My father and I took turns driving so that neither of us would tire out.",
+        ],
+      },
+      {
         en: "Hit the sack",
         fa: "رفتن به تختخواب",
         meaning: "رفتن برای خوابیدن",
@@ -621,6 +631,16 @@ export const categories = [
           "He is head over heels in love.",
           "She fell head over heels for him.",
           "They are head over heels for each other.",
+        ],
+      },
+      {
+        en: "Break down",
+        fa: "زدن زیر گریه",
+        meaning: "از شدت ناراحتی ناگهان شروع به گریه کردن",
+        examples: [
+          "She sat in the car and broke down in tears.",
+          "He broke down for no reason.",
+          "While watching the movie, she broke down.",
         ],
       },
       {
