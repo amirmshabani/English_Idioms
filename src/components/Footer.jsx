@@ -39,7 +39,7 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-2 text-sm">
-          made with
+          made by
           <a
             href="http://amirmshabani.ir/"
             className="font-bold text-ink hover:text-accent transition-colors"
