@@ -3,6 +3,14 @@ import { categories } from "./idioms";
 // tokenize = split text into words, foldPersian = normalize Persian letters (e.g. ي → ی)
 import { tokenize, foldPersian } from "../utils/text";
 
+// Normalize one item so static and user-submitted idioms share a shape.
+function normalize(item) {
+  return {
+    ...item,
+    examples: item.examples?.length ? item.examples : item.example ? [item.example] : [],
+  };
+}
+
 // STEP 1: Build one big flat list of all idioms from all categories.
 // flatMap = loop over categories and merge all items into a single array.
 export const searchIndex = categories.flatMap((category) =>
@@ -49,7 +57,7 @@ function scoreItem(item, tokens, phrase) {
 
 // STEP 3: The main search function used by the UI.
 // The optional categoryId limits the search to one category.
-export function searchIdioms(query, { categoryId } = {}) {
+export function searchIdioms(query, { categoryId, extra = [] } = {}) {
   // Split the query into words
   const tokens = tokenize(query);
   // Empty search = empty result
@@ -58,13 +66,27 @@ export function searchIdioms(query, { categoryId } = {}) {
   // The full phrase (trimmed and normalized) for exact/phrase matching
   const phrase = foldPersian(String(query).trim());
 
+  // Approved user submissions are indexed alongside the static ones.
+  const pool = [
+    ...searchIndex,
+    ...extra.map((item) => {
+      const category = categories.find((c) => c.id === item.categoryId);
+      return normalize({
+        ...item,
+        categoryTitle: category?.title || '',
+        categoryPath: category?.path || '/',
+        categoryEmoji: category?.emoji || '',
+      });
+    }),
+  ];
+
   // If a category is given, search only inside it; otherwise search everything
-  const pool = categoryId
-    ? searchIndex.filter((item) => item.categoryId === categoryId)
-    : searchIndex;
+  const filtered = categoryId
+    ? pool.filter((item) => item.categoryId === categoryId)
+    : pool;
 
   return (
-    pool
+    filtered
       // Calculate the score, and collect the example sentences that matched
       .map((item) => ({
         item,

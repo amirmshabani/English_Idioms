@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 // AuthProvider makes the Supabase session available across the app.
 import { AuthProvider } from './context/AuthContext';
+// Approved user-submitted idioms shared by category pages and search.
+import { IdiomsProvider } from './context/IdiomsContext';
 import './tailwind.css';
 
 // The future flags opt in early to React Router v7 behaviour, which also
@@ -17,7 +19,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter future={routerFuture}>
       <AuthProvider>
-        <App />
+        <IdiomsProvider>
+          <App />
+        </IdiomsProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

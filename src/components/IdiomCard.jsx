@@ -23,6 +23,7 @@ export default function IdiomCard({
   fa,
   meaning,
   examples = [],
+  example = "",
   accent = "blue",
   query = "",
   badge = null,
@@ -44,9 +45,9 @@ export default function IdiomCard({
     }
   });
   const bg = accents[accent] || accents.blue;
-  const sentences = Array.isArray(examples)
-    ? examples
-    : [examples].filter(Boolean);
+  const sentences = (Array.isArray(examples) ? examples : [examples])
+    .filter(Boolean)
+    .concat(example ? [example] : []);
 
   // Bring the card opened from search into view, then fade its highlight out.
   useEffect(() => {
@@ -119,7 +120,7 @@ export default function IdiomCard({
         onKeyDown={handleKeyDown}
       >
         <div className="flip-inner relative w-full h-full">
-          <div className="flip-front absolute w-full h-full bg-gradient-to-br from-surface-2 to-surface shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-white">
+          <div dir="ltr" lang="en" className="flip-front absolute w-full h-full bg-gradient-to-br from-surface-2 to-surface shadow-lg rounded-xl flex flex-col items-center justify-center p-4 text-base font-bold text-center leading-tight text-white">
             {badge && (
               <span className="mb-2 rounded-full bg-surface-3 border border-line px-2.5 py-0.5 text-[11px] font-semibold">
                 {badge}
@@ -143,7 +144,7 @@ export default function IdiomCard({
             <p className="text-xs mb-1 text-white/80">
               <Highlight text={meaning} query={query} />
             </p>
-            <ul className="w-full mt-1 space-y-1 text-[11px] leading-tight italic text-white/90">
+            <ul dir="ltr" lang="en" className="w-full mt-1 space-y-1 text-[11px] leading-tight italic text-white/90 text-left">
               {sentences.map((sentence) => (
                 <li key={sentence}>
                   • <Highlight text={sentence} query={query} />
@@ -157,6 +158,7 @@ export default function IdiomCard({
       <div className="flex justify-center items-center gap-2 mt-2">
         <button
           type="button"
+          dir="ltr"
           onClick={speak}
           className="btn-accent px-3 py-1.5 rounded-lg text-xs"
         >

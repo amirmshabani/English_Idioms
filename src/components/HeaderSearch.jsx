@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { searchIdioms } from '../data/search';
 import Highlight from '../utils/highlight';
+import { useApprovedIdioms } from '../context/IdiomsContext';
 
 const MAX_RESULTS = 6;
 const DEBOUNCE_MS = 250;
@@ -18,6 +19,8 @@ export default function HeaderSearch({ className = '' }) {
   const [open, setOpen] = useState(false); // dropdown visibility (combined with `searched` below)
   const rootRef = useRef(null);
   const inputRef = useRef(null);
+  // Approved user submissions are searchable alongside the static idioms.
+  const approved = useApprovedIdioms();
 
   // Live search, debounced so every keystroke does not re-filter the index.
   useEffect(() => {
@@ -29,12 +32,12 @@ export default function HeaderSearch({ className = '' }) {
       return undefined;
     }
     const timer = setTimeout(() => {
-      setResults(searchIdioms(trimmed).slice(0, MAX_RESULTS));
+      setResults(searchIdioms(trimmed, { extra: approved }).slice(0, MAX_RESULTS));
       setSearched(true);
       setOpen(true);
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, approved]);
 
   // Close the dropdown on an outside click or the Escape key.
   useEffect(() => {
@@ -65,7 +68,7 @@ export default function HeaderSearch({ className = '' }) {
           Search idioms
         </label>
         <svg
-          className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-dim peer-focus:text-accent transition-colors"
+          className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-dim peer-focus:text-accent transition-colors"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -85,12 +88,12 @@ export default function HeaderSearch({ className = '' }) {
           onFocus={() => {
             if (searched) setOpen(true);
           }}
-          placeholder="Search idioms…"
+          placeholder="جستجوی اصطلاح…"
           role="combobox"
           aria-expanded={showPanel}
           aria-controls="header-search-results"
           aria-autocomplete="list"
-          className="peer w-full rounded-full border border-line-strong bg-surface-2 py-2 pl-10 pr-4 text-left text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] placeholder:text-ink-dim outline-none transition duration-200 hover:border-accent/40 focus:border-accent/70 focus:bg-surface-3 focus:shadow-[0_0_22px_-8px_rgb(var(--c-accent)/0.55)] focus:ring-1 focus:ring-accent/40"
+          className="peer w-full rounded-full border border-line-strong bg-surface-2 py-2 pr-10 pl-4 text-right text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] placeholder:text-ink-dim outline-none transition duration-200 hover:border-accent/40 focus:border-accent/70 focus:bg-surface-3 focus:shadow-[0_0_22px_-8px_rgb(var(--c-accent)/0.55)] focus:ring-1 focus:ring-accent/40"
         />
       </form>
 
@@ -120,7 +123,7 @@ export default function HeaderSearch({ className = '' }) {
             ))
           ) : (
             <p className="px-3 py-3 text-center text-sm text-ink-muted">
-              No matches for “{trimmed}”.
+              نتیجه‌ای برای «{trimmed}» پیدا نشد.
             </p>
           )}
         </div>

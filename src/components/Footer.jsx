@@ -5,29 +5,29 @@ export default function Footer() {
 
   return (
     <footer className="bg-base-soft border-t border-line text-ink-muted mt-auto">
-      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-4">
+      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between text-center md:text-right gap-4">
         <div className="flex flex-col md:flex-row items-center gap-4">
           <p className="text-sm">
-            &copy; {year} English Idioms. All rights reserved.
+            © {year} English Idioms. تمامی حقوق محفوظ است.
           </p>
           <nav className="flex flex-wrap justify-center gap-4">
             <Link
               to="/"
               className="text-ink-muted hover:text-accent no-underline transition-colors"
             >
-              Home
+              خانه
             </Link>
             <Link
               to="/about"
               className="text-ink-muted hover:text-accent no-underline transition-colors"
             >
-              About
+              درباره ما
             </Link>
             <Link
               to="/contact"
               className="text-ink-muted hover:text-accent no-underline transition-colors"
             >
-              Contact
+              تماس با ما
             </Link>
             <a
               href="https://t.me/EnglishIdiomsAdmin"
@@ -39,7 +39,7 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-2 text-sm">
-          made by
+          ساختهٔ
           <a
             href="http://amirmshabani.ir/"
             className="font-bold text-ink hover:text-accent transition-colors"
