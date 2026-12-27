@@ -1,8 +1,8 @@
-// Idiom submissions API on Supabase; RLS enforces ownership and moderation rules.
+﻿// Idiom submissions API on Supabase; RLS enforces ownership and moderation rules.
 import { supabase } from '../lib/supabase';
 
 function requireClient() {
-  if (!supabase) throw new Error('سرویس ثبت لغات پیکربندی نشده است.');
+  if (!supabase) throw new Error('Idiom submissions are not configured.');
   return supabase;
 }
 
@@ -36,7 +36,7 @@ export async function fetchApprovedIdioms() {
 export async function fetchMyIdioms() {
   const client = requireClient();
   const { data: userData, error: userError } = await client.auth.getUser();
-  if (userError || !userData?.user) throw new Error('ابتدا وارد حساب خود شوید.');
+  if (userError || !userData?.user) throw new Error('Please log in first.');
   const { data, error } = await client
     .from('idioms')
     .select('id, idiom, persian_meaning, example, category, status, created_at')

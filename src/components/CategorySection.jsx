@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+﻿import { useLocation } from 'react-router-dom';
 import IdiomGrid from './IdiomGrid';
 import { useApprovedIdioms } from '../context/IdiomsContext';
 
@@ -20,7 +20,8 @@ export default function CategorySection({ category }) {
           {category.emoji} {category.title} Idioms
         </h1>
         <p className="text-ink-muted text-center mt-2 max-w-2xl mx-auto leading-relaxed">
-          {category.description} برای دیدن ترجمهٔ فارسی، معنی و مثال، روی هر کارت بزنید.
+          {category.description} Flip each card to see the Persian translation, meaning and an
+          example.
         </p>
       </div>
 

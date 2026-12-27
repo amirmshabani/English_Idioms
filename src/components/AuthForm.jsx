@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { loginUser, signupUser } from '../api/auth';
 
@@ -18,23 +18,23 @@ const EMPTY_VALUES = {
 function validateAll(values, mode) {
   const errors = {};
   if (mode === 'signup' && !values.name.trim()) {
-    errors.name = 'نام الزامی است.';
+    errors.name = 'Name is required.';
   }
   if (!values.email.trim()) {
-    errors.email = 'ایمیل الزامی است.';
+    errors.email = 'Email is required.';
   } else if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'ایمیل معتبر وارد کنید.';
+    errors.email = 'Enter a valid email address.';
   }
   if (!values.password) {
-    errors.password = 'رمز عبور الزامی است.';
+    errors.password = 'Password is required.';
   } else if (values.password.length < MIN_PASSWORD_LENGTH) {
-    errors.password = `رمز عبور باید حداقل ${MIN_PASSWORD_LENGTH} کاراکتر باشد.`;
+    errors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
   }
   if (mode === 'signup') {
     if (!values.confirmPassword) {
-      errors.confirmPassword = 'لطفاً رمز عبور را دوباره وارد کنید.';
+      errors.confirmPassword = 'Please confirm your password.';
     } else if (values.confirmPassword !== values.password) {
-      errors.confirmPassword = 'رمزهای عبور یکسان نیستند.';
+      errors.confirmPassword = 'Passwords do not match.';
     }
   }
   return errors;
@@ -95,7 +95,7 @@ function Field({
         onBlur={onBlur}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
-        className={`field ${error ? 'field-invalid' : ''} ${type === 'email' || type === 'password' ? '!text-left' : ''}`}
+        className={`field ${error ? 'field-invalid' : ''}`}
       />
       {hint && (
         <p id={hintId} className="mt-1.5 text-xs text-ink-dim">
@@ -156,7 +156,7 @@ export default function AuthForm({ mode }) {
 
     if (Object.keys(nextErrors).length > 0) {
       setStatus('error');
-      setMessage('لطفاً فیلدهای مشخص‌شده را اصلاح کنید.');
+      setMessage('Please fix the highlighted fields.');
       // Send focus to the first field that needs attention.
       const [firstField] = Object.keys(nextErrors);
       document.getElementById(`auth-${firstField}`)?.focus();
@@ -174,16 +174,16 @@ export default function AuthForm({ mode }) {
         });
         persistRememberedEmail(values.email.trim(), values.remember);
         setStatus('success');
-        setMessage('حساب شما ساخته شد. اکنون می‌توانید وارد شوید.');
+        setMessage('Your account is ready. You can log in now.');
       } else {
         await loginUser({ email: values.email.trim(), password: values.password });
         persistRememberedEmail(values.email.trim(), values.remember);
         setStatus('success');
-        setMessage('با موفقیت وارد شدید.');
+        setMessage('Signed in successfully.');
       }
     } catch (error) {
       setStatus('error');
-      setMessage(error?.message || 'خطایی رخ داد. لطفاً دوباره تلاش کنید.');
+      setMessage(error?.message || 'Something went wrong. Please try again.');
     }
   };
 
@@ -192,12 +192,12 @@ export default function AuthForm({ mode }) {
   return (
     <div className="surface-card surface-lift p-6 sm:p-8 w-full max-w-md mx-auto">
       <h2 className="text-2xl font-bold text-ink tracking-tight">
-        {isSignup ? 'ساخت حساب کاربری' : 'خوش آمدید'}
+        {isSignup ? 'Create your account' : 'Welcome back'}
       </h2>
       <p className="text-sm text-ink-muted mt-2 mb-6">
         {isSignup
-          ? 'برای ذخیرهٔ پیشرفت و ثبت اصطلاحات جدید ثبت‌نام کنید.'
-          : 'برای ادامه وارد حساب خود شوید.'}
+          ? 'Sign up to save your progress and learn idioms faster.'
+          : 'Log in to pick up where you left off.'}
       </p>
 
       {status === 'error' && message && (
@@ -222,9 +222,9 @@ export default function AuthForm({ mode }) {
           <Field
             id="auth-name"
             name="name"
-            label="نام کامل"
+            label="Full name"
             autoComplete="name"
-            placeholder="نام شما"
+            placeholder="Your name"
             value={values.name}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -235,7 +235,7 @@ export default function AuthForm({ mode }) {
         <Field
           id="auth-email"
           name="email"
-          label="ایمیل"
+          label="Email address"
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
@@ -248,7 +248,7 @@ export default function AuthForm({ mode }) {
         <Field
           id="auth-password"
           name="password"
-          label="رمز عبور"
+          label="Password"
           type="password"
           autoComplete={isSignup ? 'new-password' : 'current-password'}
           placeholder="••••••••"
@@ -256,14 +256,14 @@ export default function AuthForm({ mode }) {
           onChange={handleChange}
           onBlur={handleBlur}
           error={errors.password}
-          hint={`حداقل ${MIN_PASSWORD_LENGTH} کاراکتر.`}
+          hint={`At least ${MIN_PASSWORD_LENGTH} characters.`}
         />
 
         {isSignup && (
           <Field
             id="auth-confirmPassword"
             name="confirmPassword"
-            label="تکرار رمز عبور"
+            label="Confirm password"
             type="password"
             autoComplete="new-password"
             placeholder="••••••••"
@@ -271,7 +271,7 @@ export default function AuthForm({ mode }) {
             onChange={handleChange}
             onBlur={handleBlur}
             error={errors.confirmPassword}
-            hint="باید با رمز عبور یکسان باشد."
+            hint="Must match your new password."
           />
         )}
 
@@ -286,7 +286,7 @@ export default function AuthForm({ mode }) {
               className="h-4 w-4 rounded border-line-strong bg-surface-2 accent-accent focus:ring-2 focus:ring-accent/40 focus:outline-none"
             />
             <label htmlFor="auth-remember" className="text-sm text-ink-muted select-none">
-              مرا به خاطر بسپار
+              Remember me
             </label>
           </div>
         )}
@@ -304,27 +304,27 @@ export default function AuthForm({ mode }) {
           )}
           {submitting
             ? isSignup
-              ? 'در حال ساخت حساب…'
-              : 'در حال ورود…'
+              ? 'Creating account…'
+              : 'Logging in…'
             : isSignup
-              ? 'ثبت‌نام'
-              : 'ورود'}
+              ? 'Create account'
+              : 'Log in'}
         </button>
       </form>
 
       <p className="mt-6 text-sm text-ink-muted text-center">
         {isSignup ? (
           <>
-            قبلاً حساب دارید؟{' '}
+            Already have an account?{' '}
             <Link to="/login" className="text-accent hover:text-accent-strong transition-colors">
-              وارد شوید
+              Log in
             </Link>
           </>
         ) : (
           <>
-            حساب ندارید؟{' '}
+            New here?{' '}
             <Link to="/signup" className="text-accent hover:text-accent-strong transition-colors">
-              ثبت‌نام کنید
+              Create an account
             </Link>
           </>
         )}

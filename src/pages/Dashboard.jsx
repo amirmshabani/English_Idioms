@@ -1,4 +1,4 @@
-// User dashboard: submit a new idiom and track its moderation status.
+﻿// User dashboard: submit a new idiom and track its moderation status.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -6,7 +6,7 @@ import { createIdiom, deleteIdiom, fetchMyIdioms, updateIdiom } from '../api/idi
 import { categories } from '../data/idioms';
 
 const EMPTY = { idiom: '', persian_meaning: '', example: '', category: categories[0].id };
-const STATUS_LABEL = { pending: 'در انتظار تأیید', approved: 'تأییدشده', rejected: 'ردشده' };
+const STATUS_LABEL = { pending: 'Pending review', approved: 'Approved', rejected: 'Rejected' };
 const STATUS_CLASS = {
   pending: 'bg-accent/15 text-accent',
   approved: 'bg-success/15 text-success',
@@ -38,10 +38,10 @@ export default function DashboardPage() {
     return (
       <section className="max-w-md mx-auto px-4 py-10 text-center">
         <div className="surface-card p-6 text-ink-muted">
-          برای ثبت اصطلاح جدید ابتدا وارد حساب خود شوید.
+          Please log in to submit a new idiom.
           <div className="mt-4">
             <Link to="/login" className="btn-accent px-4 py-2 text-sm">
-              ورود به حساب
+              Log in
             </Link>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function DashboardPage() {
     };
     if (!payload.idiom || !payload.persian_meaning || !payload.example) {
       setStatus('error');
-      setMessage('لطفاً همهٔ فیلدها را پر کنید.');
+      setMessage('Please fill in all fields.');
       return;
     }
     setStatus('loading');
@@ -80,7 +80,7 @@ export default function DashboardPage() {
       reset();
       await load();
       setStatus('success');
-      setMessage(editingId ? 'تغییرات ذخیره شد و برای بررسی دوباره ارسال شد.' : 'اصطلاح شما ثبت شد و پس از تأیید ادمین نمایش داده می‌شود.');
+      setMessage(editingId ? 'Changes saved and sent for review again.' : 'Your idiom was submitted and will appear after admin approval.');
     } catch (error) {
       setStatus('error');
       setMessage(error.message);
@@ -112,10 +112,10 @@ export default function DashboardPage() {
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-10 space-y-8">
-      <h2 className="text-2xl font-bold text-ink tracking-tight">داشبورد من</h2>
+      <h2 className="text-2xl font-bold text-ink tracking-tight">My Dashboard</h2>
 
       <form onSubmit={handleSubmit} noValidate className="surface-card surface-lift p-6 space-y-4">
-        <h3 className="text-lg font-bold text-ink">افزودن اصطلاح جدید</h3>
+        <h3 className="text-lg font-bold text-ink">Add a new idiom</h3>
 
         {status === 'error' && message && (
           <div role="alert" className="p-3 bg-danger/10 border border-danger/30 text-danger rounded-lg text-sm font-medium">
@@ -130,28 +130,28 @@ export default function DashboardPage() {
 
         <div>
           <label htmlFor="idiom" className="block text-sm font-medium text-ink-muted mb-1.5">
-            اصطلاح انگلیسی
+            English idiom
           </label>
-          <input id="idiom" name="idiom" dir="ltr" lang="en" value={values.idiom} onChange={handleChange} className="field !text-left" placeholder="Break the ice" />
+          <input id="idiom" name="idiom" value={values.idiom} onChange={handleChange} className="field" placeholder="Break the ice" />
         </div>
 
         <div>
           <label htmlFor="persian_meaning" className="block text-sm font-medium text-ink-muted mb-1.5">
-            معنی فارسی
+            Persian meaning
           </label>
-          <input id="persian_meaning" name="persian_meaning" value={values.persian_meaning} onChange={handleChange} className="field" placeholder="شروع مکالمه یا ایجاد آشنایی" />
+          <input id="persian_meaning" name="persian_meaning" value={values.persian_meaning} onChange={handleChange} className="field" placeholder="A way to start a conversation" />
         </div>
 
         <div>
           <label htmlFor="example" className="block text-sm font-medium text-ink-muted mb-1.5">
-            مثال
+            Example
           </label>
-          <input id="example" name="example" dir="ltr" lang="en" value={values.example} onChange={handleChange} className="field !text-left" placeholder="A joke can break the ice." />
+          <input id="example" name="example" value={values.example} onChange={handleChange} className="field" placeholder="A joke can break the ice." />
         </div>
 
         <div>
           <label htmlFor="category" className="block text-sm font-medium text-ink-muted mb-1.5">
-            دسته‌بندی
+            Category
           </label>
           <select id="category" name="category" value={values.category} onChange={handleChange} className="field">
             {categories.map((category) => (
@@ -164,31 +164,31 @@ export default function DashboardPage() {
 
         <div className="flex gap-3">
           <button type="submit" disabled={submitting} className="btn-accent px-6 py-2.5 text-sm disabled:opacity-70 disabled:cursor-not-allowed">
-            {submitting ? 'در حال ذخیره…' : editingId ? 'ذخیرهٔ تغییرات' : 'ثبت اصطلاح'}
+            {submitting ? 'Saving…' : editingId ? 'Save changes' : 'Submit idiom'}
           </button>
           {editingId && (
             <button type="button" onClick={reset} className="btn-ghost px-6 py-2.5 text-sm">
-              انصراف
+              Cancel
             </button>
           )}
         </div>
       </form>
 
       <div className="surface-card p-6">
-        <h3 className="text-lg font-bold text-ink mb-4">ارسال‌های من</h3>
+        <h3 className="text-lg font-bold text-ink mb-4">My submissions</h3>
         {items.length === 0 ? (
-          <p className="text-sm text-ink-muted">هنوز اصطلاحی ثبت نکرده‌اید.</p>
+          <p className="text-sm text-ink-muted">You have not submitted any idioms yet.</p>
         ) : (
           <ul className="space-y-3">
             {items.map((item) => (
               <li key={item.id} className="p-4 rounded-xl bg-surface-2 border border-line">
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="min-w-0">
-                    <p dir="ltr" lang="en" className="font-semibold text-ink text-left inline-block">
+                    <p className="font-semibold text-ink inline-block">
                       {item.idiom}
                     </p>
                     <p className="text-sm text-ink-muted mt-1">{item.persian_meaning}</p>
-                    <p dir="ltr" lang="en" className="text-xs text-ink-dim mt-1 text-left">
+                    <p className="text-xs text-ink-dim mt-1">
                       {item.example}
                     </p>
                   </div>
@@ -199,10 +199,10 @@ export default function DashboardPage() {
                 {item.status !== 'approved' && (
                   <div className="flex gap-2 mt-3">
                     <button type="button" onClick={() => startEdit(item)} className="btn-ghost px-3 py-1 text-xs">
-                      ویرایش
+                      Edit
                     </button>
                     <button type="button" onClick={() => handleDelete(item.id)} className="btn-ghost px-3 py-1 text-xs">
-                      حذف
+                      Delete
                     </button>
                   </div>
                 )}
@@ -212,7 +212,7 @@ export default function DashboardPage() {
         )}
       </div>
 
-      <p className="text-xs text-ink-dim text-center" dir="ltr">
+      <p className="text-xs text-ink-dim text-center">
         {user?.email}
       </p>
     </section>

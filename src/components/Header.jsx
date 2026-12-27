@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { categories } from '../data/idioms';
 import HeaderSearch from './HeaderSearch';
@@ -66,10 +66,10 @@ export default function Header() {
         <nav
           className={`${
             menuOpen ? 'flex' : 'hidden'
-          } md:flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mt-4 md:mt-0 w-full md:w-auto md:mr-auto order-2 md:order-none relative text-center md:text-right`}
+          } md:flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mt-4 md:mt-0 w-full md:w-auto md:ml-auto order-2 md:order-none relative text-center md:text-left`}
         >
           <NavLink to="/" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-            خانه
+            Home
           </NavLink>
 
           <div className="relative">
@@ -83,13 +83,13 @@ export default function Header() {
               aria-expanded={categoriesOpen}
               aria-haspopup="true"
             >
-              دسته‌بندی‌ها <span className="text-xs">▾</span>
+              Categories <span className="text-xs">▾</span>
             </button>
 
             <div
               className={`${
                 categoriesOpen ? 'block' : 'hidden'
-              } absolute left-1/2 md:left-auto md:right-0 -translate-x-1/2 md:translate-x-0 mt-2 w-48 rounded-xl bg-surface border border-line shadow-card-hover z-10 overflow-hidden`}
+              } absolute left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 mt-2 w-48 rounded-xl bg-surface border border-line shadow-card-hover z-10 overflow-hidden`}
             >
               {categories.map((category) => (
                 <Link
@@ -111,36 +111,36 @@ export default function Header() {
           </div>
 
           <NavLink to="/about" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-            درباره ما
+            About
           </NavLink>
           <NavLink to="/contact" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-            تماس با ما
+            Contact
           </NavLink>
           {/* Log out instead of auth links once a Supabase session exists. */}
           {isLoggedIn ? (
             <>
               <NavLink to="/dashboard" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-                داشبورد
+                Dashboard
               </NavLink>
               <button
-              type="button"
-              onClick={() => {
-                // Ignore logout failures (e.g. Supabase not configured) so the header never errors.
-                logout().catch(() => {});
-                setMenuOpen(false);
-              }}
-              className="text-ink-muted hover:text-accent transition-colors no-underline focus:outline-none"
-            >
-              خروج
-            </button>
+                type="button"
+                onClick={() => {
+                  // Ignore logout failures (e.g. Supabase not configured) so the header never errors.
+                  logout().catch(() => {});
+                  setMenuOpen(false);
+                }}
+                className="text-ink-muted hover:text-accent transition-colors no-underline focus:outline-none"
+              >
+                Log out
+              </button>
             </>
           ) : (
             <>
               <NavLink to="/login" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-                ورود
+                Log in
               </NavLink>
               <NavLink to="/signup" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-                ثبت‌نام
+                Sign up
               </NavLink>
             </>
           )}

@@ -68,7 +68,7 @@ export default function HeaderSearch({ className = '' }) {
           Search idioms
         </label>
         <svg
-          className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-dim peer-focus:text-accent transition-colors"
+          className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-dim peer-focus:text-accent transition-colors"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -88,12 +88,12 @@ export default function HeaderSearch({ className = '' }) {
           onFocus={() => {
             if (searched) setOpen(true);
           }}
-          placeholder="جستجوی اصطلاح…"
+          placeholder="Search idioms…"
           role="combobox"
           aria-expanded={showPanel}
           aria-controls="header-search-results"
           aria-autocomplete="list"
-          className="peer w-full rounded-full border border-line-strong bg-surface-2 py-2 pr-10 pl-4 text-right text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] placeholder:text-ink-dim outline-none transition duration-200 hover:border-accent/40 focus:border-accent/70 focus:bg-surface-3 focus:shadow-[0_0_22px_-8px_rgb(var(--c-accent)/0.55)] focus:ring-1 focus:ring-accent/40"
+          className="peer w-full rounded-full border border-line-strong bg-surface-2 py-2 pl-10 pr-4 text-left text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] placeholder:text-ink-dim outline-none transition duration-200 hover:border-accent/40 focus:border-accent/70 focus:bg-surface-3 focus:shadow-[0_0_22px_-8px_rgb(var(--c-accent)/0.55)] focus:ring-1 focus:ring-accent/40"
         />
       </form>
 
@@ -123,7 +123,7 @@ export default function HeaderSearch({ className = '' }) {
             ))
           ) : (
             <p className="px-3 py-3 text-center text-sm text-ink-muted">
-              نتیجه‌ای برای «{trimmed}» پیدا نشد.
+              No matches for “{trimmed}”.
             </p>
           )}
         </div>
